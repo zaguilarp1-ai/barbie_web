@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Barbie Dreamhouse - Computación Guatemala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        serif: ['Instrument Serif', 'serif'],
+                        pacifico: ['Pacifico', 'cursive'],
+                    },
+                    colors: {
+                        barbie: {
+                            50: '#FFF0F5',
+                            100: '#FFE4EC',
+                            200: '#FFC2D4',
+                            300: '#FF99BB',
+                            400: '#FF6B95',
+                            500: '#FF3377',
+                            600: '#E6005C',
+                            700: '#BF004D',
+                            800: '#99003E',
+                            900: '#73002F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FFF0F5; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #FF69B4, #FF1493); border-radius: 20px; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-5deg); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255,105,180,0.3); }
+            50% { box-shadow: 0 0 40px rgba(255,105,180,0.6), 0 0 60px rgba(255,20,147,0.3); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        .float-animation-delayed { animation: floatReverse 5s ease-in-out 1s infinite; }
+        .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+        .heartbeat { animation: heartbeat 2s ease-in-out infinite; }
+
+        .shimmer-text {
+            background: linear-gradient(90deg, #FF69B4, #FFD700, #FF1493, #E6E6FA, #FF69B4);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        .barbie-gradient { background: linear-gradient(135deg, #FF69B4, #FF1493, #C8A2C8); }
+        .dreamhouse-gradient {
+            background: linear-gradient(135deg, #FF69B4, #FF1493, #FF69B4, #E6E6FA);
+            background-size: 300% 300%;
+            animation: shimmer 8s ease infinite;
+        }
+
+        .sparkle-bg { position: relative; overflow: hidden; }
+        .sparkle-bg::before {
+            content: '✨ 💖 ⭐ 💕 ✨ 💖 ⭐ 💕';
+            position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px;
+            font-size: 14px; opacity: 0.08; letter-spacing: 40px; pointer-events: none;
+        }
+
+        .card-barbie {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+        .card-barbie:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -12px rgba(255, 20, 147, 0.35);
+            border-color: #FF69B4;
+        }
+        .card-barbie:hover .card-icon-barbie { transform: scale(1.2) rotate(10deg); }
+        .card-icon-barbie { transition: transform 0.4s ease; }
+
+        .accordion-content {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .accordion-content.open { max-height: 2000px; }
+        .accordion-arrow { transition: transform 0.3s ease; }
+        .accordion-arrow.rotated { transform: rotate(180deg); }
+
+        .nav-link-barbie { position: relative; }
+        .nav-link-barbie::after {
+            content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+            background: linear-gradient(90deg, #FF69B4, #FF1493); border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .nav-link-barbie:hover::after { width: 100%; }
+
+        .progress-bar-barbie {
+            background: linear-gradient(90deg, #FF69B4, #FF1493, #FFD700);
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        .chatbot-toggle { animation: pulse-glow 3s ease-in-out infinite; }
+        .chatbot-window {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(20px) scale(0.95); opacity: 0; pointer-events: none;
+        }
+        .chatbot-window.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+        .chat-message { animation: fadeInUp 0.3s ease-out; }
+        .typing-indicator span {
+            display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+            background: #FF69B4; animation: float 1.4s ease-in-out infinite;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+        .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease; }
+        .mobile-menu.open { transform: translateX(0); }
+        .overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .overlay.open { opacity: 1; pointer-events: auto; }
+
+        .price-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .price-card:hover {
+            transform: translateY(-10px) scale(1.03);
+        }
+        .price-card.featured {
+            border: 3px solid #FF1493;
+            box-shadow: 0 20px 60px -15px rgba(255, 20, 147, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-barbie-50 font-sans text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-xl border-b border-barbie-200/60 shadow-sm shadow-barbie-200/30">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2">
+                <div class="w-10 h-10 barbie-gradient rounded-xl flex items-center justify-center shadow-lg shadow-barbie-300/40">
+                    <span class="text-white text-lg">💖</span>
+                </div>
+                <div>
+                    <span class="font-pacifico text-xl text-barbie-600">Dreamhouse</span>
+                    <span class="text-[10px] text-barbie-400 block -mt-1 tracking-wider uppercase font-semibold">Guatemala 🇬🇹</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#historia" class="nav-link-barbie text-sm font-medium text-barbie-400 hover:text-barbie-600 transition-colors">📜 Historia</a>
+                <a href="#arquitectura" class="nav-link-barbie text-sm font-medium text-barbie-400 hover:text-barbie-600 transition-colors">🏰 Arquitectura</a>
+                <a href="#basedatos" class="nav-link-barbie text-sm font-medium text-barbie-400 hover:text-barbie-600 transition-colors">💾 Base de Datos</a>
+                <a href="#precios" class="nav-link-barbie text-sm font-medium text-barbie-400 hover:text-barbie-600 transition-colors">💰 Precios</a>
+                <a href="#contacto" class="nav-link-barbie text-sm font-medium text-barbie-400 hover:text-barbie-600 transition-colors">📞 Contacto</a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-3">
+                <a href="tel:+50241234567" class="px-4 py-2.5 text-sm font-medium text-barbie-600 bg-barbie-50 hover:bg-barbie-100 rounded-xl transition-colors border border-barbie-200 flex items-center gap-2">
+                    <i data-lucide="phone" class="w-4 h-4"></i> 4123-4567
+                </a>
+                <button onclick="toggleChatbot()" class="px-5 py-2.5 text-sm font-medium text-white barbie-gradient hover:opacity-90 rounded-xl transition-opacity shadow-lg shadow-barbie-300/40">
+                    💬 Chat
+                </button>
+            </div>
+
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl hover:bg-barbie-100 transition-colors">
+                <i data-lucide="menu" class="w-5 h-5 text-barbie-500"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileOverlay" class="overlay fixed inset-0 bg-black/40 z-50 backdrop-blur-sm"></div>
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 w-72 bg-white z-50 shadow-2xl rounded-l-3xl">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-8">
+                <span class="font-pacifico text-lg text-barbie-600">💖 Menú</span>
+                <button id="closeMobileMenu" class="p-2 rounded-xl hover:bg-barbie-100">
+                    <i data-lucide="x" class="w-5 h-5 text-barbie-500"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-3">
+                <a href="#historia" class="mobile-link px-4 py-3 rounded-xl hover:bg-barbie-50 text-sm font-medium text-barbie-700">📜 Historia</a>
+                <a href="#arquitectura" class="mobile-link px-4 py-3 rounded-xl hover:bg-barbie-50 text-sm font-medium text-barbie-700">🏰 Arquitectura</a>
+                <a href="#basedatos" class="mobile-link px-4 py-3 rounded-xl hover:bg-barbie-50 text-sm font-medium text-barbie-700">💾 Base de Datos</a>
+                <a href="#redes" class="mobile-link px-4 py-3 rounded-xl hover:bg-barbie-50 text-sm font-medium text-barbie-700">🌐 Redes</a>
+                <a href="#sistemasop" class="mobile-link px-4 py-3 rounded-xl hover:bg-barbie-50 text-sm font-medium text-barbie-700">🖥️ Sistemas Op.</a>
+                <a href="#programacion" class="mobile-link px-4 py-3 rounded-xl hover:bg-barbie-50 text-sm font-medium text-barbie-700">💻 Programación</a>
+                <a href="#inteligencia" class="mobile-link px-4 py-3 rounded-xl hover:bg-barbie-50 text-sm font-medium text-barbie-700">🧠 IA</a>
+                <a href="#seguridad" class="mobile-link px-4 py-3 rounded-xl hover:bg-barbie-50 text-sm font-medium text-barbie-700">🔐 Seguridad</a>
+                <div class="border-t border-barbie-100 pt-3 mt-2">
+                    <a href="#precios" class="mobile-link px-4 py-3 rounded-xl hover:bg-barbie-50 text-sm font-bold text-barbie-600">💰 Precios (Q)</a>
+                    <a href="#contacto" class="mobile-link px-4 py-3 rounded-xl hover:bg-barbie-50 text-sm font-bold text-barbie-600">📞 Contacto</a>
+                </div>
+            </div>
+            <button onclick="toggleChatbot(); closeMobileMenuFn();" class="w-full mt-6 px-5 py-3 text-sm font-medium text-white barbie-gradient rounded-xl shadow-lg">
+                💬 Chat con Barbie
+            </button>
+            <a href="tel:+50241234567" class="w-full mt-3 px-5 py-3 text-sm font-medium text-barbie-600 bg-barbie-50 rounded-xl border border-barbie-200 flex items-center justify-center gap-2">
+                📞 Llamar: 4123-4567
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden sparkle-bg">
+        <div class="absolute inset-0 bg-gradient-to-br from-barbie-100 via-white to-purple-100"></div>
+        <div class="absolute top-32 right-20 w-96 h-96 bg-barbie-200 rounded-full blur-3xl opacity-30 float-animation"></div>
+        <div class="absolute bottom-20 left-10 w-80 h-80 bg-purple-200 rounded-full blur-3xl opacity-25 float-animation-delayed"></div>
+
+        <div class="absolute top-48 left-16 text-4xl float-animation hidden lg:block">🎀</div>
+        <div class="absolute top-64 right-24 text-3xl float-animation-delayed hidden lg:block">✨</div>
+        <div class="absolute bottom-32 left-1/4 text-3xl float-animation hidden lg:block">💖</div>
+        <div class="absolute bottom-48 right-1/3 text-4xl float-animation-delayed hidden lg:block">🇬🇹</div>
+
+        <div class="max-w-7xl mx-auto px-6 pt-32 pb-16 lg:pt-40 lg:pb-24 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+            <div>
+                <div class="animate-fade-in-up">
+                    <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-barbie-100 text-barbie-600 text-xs font-bold uppercase tracking-wider mb-6 border border-barbie-200">
+                        🇬🇺🇦🇹🇪🇲🇦🇱🇦 💖 Bienvenida a la Dreamhouse
+                    </span>
+                </div>
+
+                <h1 class="animate-fade-in-up delay-100 font-pacifico text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.1] mb-6">
+                    <span class="text-barbie-600">Mundo de la</span>
+                    <span class="shimmer-text block">Computación</span>
+                </h1>
+
+                <p class="animate-fade-in-up delay-200 text-lg text-barbie-800/70 leading-relaxed mb-4">
+                    ¡Hola chica! 💕 Bienvenida a la Dreamhouse digital donde aprender computación es súper divertido. Desde Guatemala para el mundo. 🌟
+                </p>
+
+                <div class="animate-fade-in-up delay-200 flex items-center gap-4 mb-8 flex-wrap">
+                    <div class="flex items-center gap-2 text-sm text-barbie-500">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        <a href="tel:+50241234567" class="hover:text-barbie-700 transition-colors font-medium">+502 4123-4567</a>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-barbie-500">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Guatemala City 🇬🇹</span>
+                    </div>
+                </div>
+
+                <div class="animate-fade-in-up delay-300 flex flex-wrap gap-4">
+                    <button onclick="scrollToSection('precios')" class="px-8 py-3.5 text-base font-semibold text-white barbie-gradient hover:opacity-90 rounded-2xl transition-all shadow-xl shadow-barbie-300/40 hover:shadow-barbie-400/50 hover:scale-105">
+                        💰 Ver Precios (Q)
+                    </button>
+                    <button onclick="toggleChatbot()" class="px-8 py-3.5 text-base font-semibold text-barbie-600 bg-white hover:bg-barbie-50 rounded-2xl transition-all border-2 border-barbie-200 hover:border-barbie-300 hover:scale-105">
+                        💬 Chatea con Barbie
+                    </button>
+                </div>
+
+                <div class="animate-fade-in-up delay-400 mt-10 flex items-center gap-8">
+                    <div class="text-center">
+                        <div class="text-3xl font-pacifico text-barbie-600">8+</div>
+                        <div class="text-xs text-barbie-400 mt-1">Habitaciones</div>
+                    </div>
+                    <div class="w-px h-12 bg-barbie-200"></div>
+                    <div class="text-center">
+                        <div class="text-3xl font-pacifico text-barbie-600">Q150</div>
+                        <div class="text-xs text-barbie-400 mt-1">Desde</div>
+                    </div>
+                    <div class="w-px h-12 bg-barbie-200"></div>
+                    <div class="text-center">
+                        <div class="text-3xl font-pacifico text-barbie-600">🇬🇹</div>
+                        <div class="text-xs text-barbie-400 mt-1">Guatemala</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="animate-fade-in-up delay-500 relative">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-barbie-300/30 border-4 border-white">
+                    <img src="https://picsum.photos/seed/barbie-dreamhouse-guate/800/600.jpg" alt="Barbie Dreamhouse GT" class="w-full h-[500px] object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-barbie-600/40 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <div class="bg-white/90 backdrop-blur-xl rounded-2xl p-4 flex items-center gap-4 border border-barbie-200">
+                            <div class="w-12 h-12 rounded-xl barbie-gradient flex items-center justify-center text-2xl">🇬🇹</div>
+                            <div>
+                                <div class="text-barbie-700 text-sm font-bold">¡Desde Guatemala para ti! 💖</div>
+                                <div class="text-barbie-400 text-xs">Inscripciones abiertas — Desde Q150 📞 4123-4567</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute -top-6 -left-6 bg-white rounded-2xl shadow-xl p-4 float-animation hidden lg:flex items-center gap-3 border-2 border-barbie-200">
+                    <span class="text-2xl">🎀</span>
+                    <div>
+                        <div class="text-xs font-bold text-barbie-600">Desde Q150</div>
+                        <div class="text-[10px] text-barbie-400">¡Super accesible!</div>
+                    </div>
+                </div>
+
+                <div class="absolute -bottom-4 -right-4 bg-white rounded-2xl shadow-xl p-4 float-animation-delayed hidden lg:flex items-center gap-3 border-2 border-barbie-200">
+                    <span class="text-2xl">📞</span>
+                    <div>
+                        <div class="text-xs font-bold text-barbie-600">+502 4123-4567</div>
+                        <div class="text-[10px] text-barbie-400">¡Llámanos!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Habitaciones Grid -->
+    <section id="temas" class="py-24 px-6 bg-gradient-to-b from-white to-barbie-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-barbie-100 text-barbie-600 text-xs font-bold uppercase tracking-wider mb-4 border border-barbie-200">
+                    🏠 Las Habitaciones
+                </span>
+                <h2 class="font-pacifico text-4xl md:text-5xl text-barbie-700 mb-4">Habitaciones de la Dreamhouse</h2>
+                <p class="text-barbie-400 text-lg max-w-2xl mx-auto">Cada habitación es un capítulo nuevo. ¡Entra y descubre los secretos de la computación! ✨</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <a href="#historia" class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-6 cursor-pointer group">
+                    <div class="card-icon-barbie w-14 h-14 rounded-2xl bg-barbie-100 flex items-center justify-center mb-5 text-2xl">📜</div>
+                    <h3 class="font-serif text-xl mb-2 text-barbie-800">Historia de la Computación</h3>
+                    <p class="text-sm text-barbie-400 leading-relaxed mb-4">Un viaje fabuloso por el tiempo tech. 🕰️</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-barbie-500 text-sm font-semibold">Explorar 💖</span>
+                        <span class="text-xs text-barbie-300 font-medium">Habitación 01</span>
+                    </div>
+                </a>
+                <a href="#arquitectura" class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-6 cursor-pointer group">
+                    <div class="card-icon-barbie w-14 h-14 rounded-2xl bg-purple-100 flex items-center justify-center mb-5 text-2xl">🏰</div>
+                    <h3 class="font-serif text-xl mb-2 text-barbie-800">Arquitectura de Computadoras</h3>
+                    <p class="text-sm text-barbie-400 leading-relaxed mb-4">Los cimientos de la Dreamhouse digital. 🏗️</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-purple-500 text-sm font-semibold">Explorar 💜</span>
+                        <span class="text-xs text-barbie-300 font-medium">Habitación 02</span>
+                    </div>
+                </a>
+                <a href="#basedatos" class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-6 cursor-pointer group">
+                    <div class="card-icon-barbie w-14 h-14 rounded-2xl bg-green-50 flex items-center justify-center mb-5 text-2xl">💾</div>
+                    <h3 class="font-serif text-xl mb-2 text-barbie-800">Base de Datos</h3>
+                    <p class="text-sm text-barbie-400 leading-relaxed mb-4">El closet organizado de la información. 🗂️</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-green-500 text-sm font-semibold">Explorar 💚</span>
+                        <span class="text-xs text-barbie-300 font-medium">Habitación 03</span>
+                    </div>
+                </a>
+                <a href="#redes" class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-6 cursor-pointer group">
+                    <div class="card-icon-barbie w-14 h-14 rounded-2xl bg-orange-50 flex items-center justify-center mb-5 text-2xl">🌐</div>
+                    <h3 class="font-serif text-xl mb-2 text-barbie-800">Redes de Computadoras</h3>
+                    <p class="text-sm text-barbie-400 leading-relaxed mb-4">Las amigas conectadas del mundo tech. 🤝</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-orange-500 text-sm font-semibold">Explorar 🧡</span>
+                        <span class="text-xs text-barbie-300 font-medium">Habitación 04</span>
+                    </div>
+                </a>
+                <a href="#sistemasop" class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-6 cursor-pointer group">
+                    <div class="card-icon-barbie w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center mb-5 text-2xl">🖥️</div>
+                    <h3 class="font-serif text-xl mb-2 text-barbie-800">Sistemas Operativos</h3>
+                    <p class="text-sm text-barbie-400 leading-relaxed mb-4">La jefa que organiza toda la Dreamhouse. 👑</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-red-400 text-sm font-semibold">Explorar ❤️</span>
+                        <span class="text-xs text-barbie-300 font-medium">Habitación 05</span>
+                    </div>
+                </a>
+                <a href="#programacion" class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-6 cursor-pointer group">
+                    <div class="card-icon-barbie w-14 h-14 rounded-2xl bg-cyan-50 flex items-center justify-center mb-5 text-2xl">💻</div>
+                    <h3 class="font-serif text-xl mb-2 text-barbie-800">Programación</h3>
+                    <p class="text-sm text-barbie-400 leading-relaxed mb-4">Crea magia con código. ✨</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-cyan-500 text-sm font-semibold">Explorar 💙</span>
+                        <span class="text-xs text-barbie-300 font-medium">Habitación 06</span>
+                    </div>
+                </a>
+                <a href="#inteligencia" class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-6 cursor-pointer group">
+                    <div class="card-icon-barbie w-14 h-14 rounded-2xl bg-indigo-50 flex items-center justify-center mb-5 text-2xl">🧠</div>
+                    <h3 class="font-serif text-xl mb-2 text-barbie-800">Inteligencia Artificial</h3>
+                    <p class="text-sm text-barbie-400 leading-relaxed mb-4">La mente más brillante de la Dreamhouse. 🌟</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-indigo-500 text-sm font-semibold">Explorar 💟</span>
+                        <span class="text-xs text-barbie-300 font-medium">Habitación 07</span>
+                    </div>
+                </a>
+                <a href="#seguridad" class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-6 cursor-pointer group">
+                    <div class="card-icon-barbie w-14 h-14 rounded-2xl bg-yellow-50 flex items-center justify-center mb-5 text-2xl">🔐</div>
+                    <h3 class="font-serif text-xl mb-2 text-barbie-800">Seguridad Informática</h3>
+                    <p class="text-sm text-barbie-400 leading-relaxed mb-4">Las cerraduras fabulosas del mundo digital. 🛡️</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-yellow-500 text-sm font-semibold">Explorar 💛</span>
+                        <span class="text-xs text-barbie-300 font-medium">Habitación 08</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRICING SECTION ==================== -->
+    <section id="precios" class="py-24 px-6 bg-white sparkle-bg">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-barbie-100 text-barbie-600 text-xs font-bold uppercase tracking-wider mb-4 border border-barbie-200">
+                    💰 Precios en Quetzales
+                </span>
+                <h2 class="font-pacifico text-4xl md:text-5xl text-barbie-700 mb-4">Planes de Aprendizaje</h2>
+                <p class="text-barbie-400 text-lg max-w-2xl mx-auto">Elige el plan perfecto para ti. ¡Inversión en tu futuro tech! 💖🇬🇹 Todos los precios en Quetzales (Q)</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Plan Básico -->
+                <div class="price-card bg-white rounded-3xl border-2 border-barbie-100 p-8 relative">
+                    <div class="mb-6">
+                        <span class="text-3xl">🌸</span>
+                        <h3 class="font-serif text-2xl mt-3 text-barbie-700">Plan Básico</h3>
+                        <p class="text-sm text-barbie-400 mt-1">Perfecto para empezar</p>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-barbie-700">Q150</span>
+                            <span class="text-sm text-barbie-400">/mes</span>
+                        </div>
+                        <p class="text-xs text-barbie-300 mt-1">Aprox. US$19.50</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-barbie-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            4 habitaciones (capítulos)
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-barbie-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Material en PDF
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-barbie-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Chat con Barbie (límitado)
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-barbie-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Acceso 30 días
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-barbie-300">
+                            <span class="w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center text-gray-300 text-xs flex-shrink-0">✗</span>
+                            Sesiones en vivo
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-barbie-300">
+                            <span class="w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center text-gray-300 text-xs flex-shrink-0">✗</span>
+                            Certificado
+                        </li>
+                    </ul>
+                    <button onclick="showInscripcion('Plan Básico — Q150/mes')" class="w-full py-3.5 rounded-2xl font-semibold text-barbie-600 border-2 border-barbie-200 hover:bg-barbie-50 hover:border-barbie-300 transition-all">
+                        Elegir Plan 🌸
+                    </button>
+                </div>
+
+                <!-- Plan Premium (Featured) -->
+                <div class="price-card featured bg-white rounded-3xl p-8 relative scale-105">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                        <span class="px-4 py-1.5 rounded-full bg-gradient-to-r from-barbie-500 to-purple-500 text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+                            💖 Más Popular
+                        </span>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-3xl">👑</span>
+                        <h3 class="font-serif text-2xl mt-3 text-barbie-700">Plan Premium</h3>
+                        <p class="text-sm text-barbie-400 mt-1">El favorito de Barbie</p>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-barbie-700">Q350</span>
+                            <span class="text-sm text-barbie-400">/mes</span>
+                        </div>
+                        <p class="text-xs text-barbie-300 mt-1">Aprox. US$45.50</p>
+                        <p class="text-xs text-green-500 font-semibold mt-1">Ahorra Q100 vs comprar por separado</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-barbie-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Las 8 habitaciones completas
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-barbie-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Material PDF + Videos
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-barbie-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Chat con Barbie (ilimitado)
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-barbie-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Acceso 90 días
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-barbie-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            2 sesiones en vivo/mes
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-barbie-300">
+                            <span class="w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center text-gray-300 text-xs flex-shrink-0">✗</span>
+                            Certificado
+                        </li>
+                    </ul>
+                    <button onclick="showInscripcion('Plan Premium — Q350/mes')" class="w-full py-3.5 rounded-2xl font-semibold text-white barbie-gradient hover:opacity-90 transition-all shadow-xl shadow-barbie-300/40">
+                        Elegir Plan 👑💖
+                    </button>
+                </div>
+
+                <!-- Plan VIP -->
+                <div class="price-card bg-white rounded-3xl border-2 border-purple-100 p-8 relative">
+                    <div class="mb-6">
+                        <span class="text-3xl">💎</span>
+                        <h3 class="font-serif text-2xl mt-3 text-purple-700">Plan VIP Dreamhouse</h3>
+                        <p class="text-sm text-purple-400 mt-1">La experiencia completa</p>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-4xl font-bold text-purple-700">Q650</span>
+                            <span class="text-sm text-purple-400">/mes</span>
+                        </div>
+                        <p class="text-xs text-purple-300 mt-1">Aprox. US$84.50</p>
+                        <p class="text-xs text-green-500 font-semibold mt-1">Incluye todo + certificado</p>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-purple-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Las 8 habitaciones completas
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-purple-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Material PDF + Videos + Extras
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-purple-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Chat con Barbie (prioridad)
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-purple-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Acceso 180 días
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-purple-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Sesiones en vivo ilimitadas
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-purple-600">
+                            <span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-500 text-xs flex-shrink-0">✓</span>
+                            Certificado digital 🏆
+                        </li>
+                    </ul>
+                    <button onclick="showInscripcion('Plan VIP — Q650/mes')" class="w-full py-3.5 rounded-2xl font-semibold text-purple-600 border-2 border-purple-200 hover:bg-purple-50 hover:border-purple-300 transition-all">
+                        Elegir Plan 💎
+                    </button>
+                </div>
+            </div>
+
+            <!-- Extras / Add-ons -->
+            <div class="mt-16 max-w-5xl mx-auto">
+                <h3 class="font-pacifico text-2xl text-center text-barbie-700 mb-8">Servicios Adicionales ✨</h3>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-barbie-50 rounded-2xl p-5 border border-barbie-100 text-center">
+                        <span class="text-2xl">📝</span>
+                        <div class="font-semibold text-barbie-700 text-sm mt-2">Tutoría Individual</div>
+                        <div class="text-lg font-bold text-barbie-600 mt-1">Q75<span class="text-xs font-normal text-barbie-400">/hora</span></div>
+                    </div>
+                    <div class="bg-purple-50 rounded-2xl p-5 border border-purple-100 text-center">
+                        <span class="text-2xl">🎓</span>
+                        <div class="font-semibold text-purple-700 text-sm mt-2">Certificado Individual</div>
+                        <div class="text-lg font-bold text-purple-600 mt-1">Q50<span class="text-xs font-normal text-purple-400">/capítulo</span></div>
+                    </div>
+                    <div class="bg-green-50 rounded-2xl p-5 border border-green-100 text-center">
+                        <span class="text-2xl">📚</span>
+                        <div class="font-semibold text-green-700 text-sm mt-2">Kit de Estudio Impreso</div>
+                        <div class="text-lg font-bold text-green-600 mt-1">Q120<span class="text-xs font-normal text-green-400">/kit</span></div>
+                    </div>
+                    <div class="bg-amber-50 rounded-2xl p-5 border border-amber-100 text-center">
+                        <span class="text-2xl">👥</span>
+                        <div class="font-semibold text-amber-700 text-sm mt-2">Taller Grupal (5+)</div>
+                        <div class="text-lg font-bold text-amber-600 mt-1">Q200<span class="text-xs font-normal text-amber-400">/persona</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment methods -->
+            <div class="mt-12 text-center">
+                <p class="text-sm text-barbie-500 mb-3">Métodos de pago aceptados 🇬🇹</p>
+                <div class="flex items-center justify-center gap-4 flex-wrap">
+                    <span class="px-4 py-2 bg-white rounded-xl border border-barbie-100 text-xs font-semibold text-barbie-600">💳 Tarjeta</span>
+                    <span class="px-4 py-2 bg-white rounded-xl border border-barbie-100 text-xs font-semibold text-barbie-600">🏦 Banrural</span>
+                    <span class="px-4 py-2 bg-white rounded-xl border border-barbie-100 text-xs font-semibold text-barbie-600">🏦 BAC Credomatic</span>
+                    <span class="px-4 py-2 bg-white rounded-xl border border-barbie-100 text-xs font-semibold text-barbie-600">📱 PayPal</span>
+                    <span class="px-4 py-2 bg-white rounded-xl border border-barbie-100 text-xs font-semibold text-barbie-600">💵 Efectivo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contacto" class="py-24 px-6 bg-gradient-to-b from-barbie-50 to-purple-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-barbie-100 text-barbie-600 text-xs font-bold uppercase tracking-wider mb-4 border border-barbie-200">
+                    📞 Contáctanos
+                </span>
+                <h2 class="font-pacifico text-4xl md:text-5xl text-barbie-700 mb-4">¡Hablemos! 💖</h2>
+                <p class="text-barbie-400 text-lg max-w-2xl mx-auto">Estamos en Guatemala, listas para ayudarte. ¡Escríbenos o llámanos! 🇬🇹</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl border-2 border-barbie-100 p-6 flex items-start gap-5 hover:shadow-lg hover:border-barbie-300 transition-all">
+                        <div class="w-14 h-14 rounded-2xl barbie-gradient flex items-center justify-center text-2xl flex-shrink-0 pulse-glow">📞</div>
+                        <div>
+                            <h4 class="font-bold text-barbie-800 mb-1">Teléfonos</h4>
+                            <div class="space-y-2">
+                                <a href="tel:+50241234567" class="flex items-center gap-2 text-sm text-barbie-600 hover:text-barbie-800 transition-colors">
+                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                    +502 4123-4567 (Ventas)
+                                </a>
+                                <a href="tel:+50245678901" class="flex items-center gap-2 text-sm text-barbie-600 hover:text-barbie-800 transition-colors">
+                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                    +502 4567-8901 (Soporte)
+                                </a>
+                                <a href="https://wa.me/50241234567" target="_blank" class="flex items-center gap-2 text-sm text-green-600 hover:text-green-800 transition-colors font-semibold">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    +502 4123-4567 (WhatsApp) 💬
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border-2 border-barbie-100 p-6 flex items-start gap-5 hover:shadow-lg hover:border-barbie-300 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-2xl flex-shrink-0">📧</div>
+                        <div>
+                            <h4 class="font-bold text-purple-800 mb-1">Correo Electrónico</h4>
+                            <a href="mailto:info@dreamhousegt.com" class="text-sm text-purple-600 hover:text-purple-800 transition-colors">info@dreamhousegt.com</a>
+                            <br>
+                            <a href="mailto:inscripciones@dreamhousegt.com" class="text-sm text-purple-600 hover:text-purple-800 transition-colors">inscripciones@dreamhousegt.com</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border-2 border-barbie-100 p-6 flex items-start gap-5 hover:shadow-lg hover:border-barbie-300 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-2xl flex-shrink-0">📍</div>
+                        <div>
+                            <h4 class="font-bold text-amber-800 mb-1">Ubicación</h4>
+                            <p class="text-sm text-amber-600">6a. Avenida 12-50, Zona 10</p>
+                            <p class="text-sm text-amber-600">Guatemala City, Guatemala 01010</p>
+                            <p class="text-xs text-amber-400 mt-1">🇬🇹 Edificio Dreamhouse, Nivel 3</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border-2 border-barbie-100 p-6 flex items-start gap-5 hover:shadow-lg hover:border-barbie-300 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center text-2xl flex-shrink-0">🕐</div>
+                        <div>
+                            <h4 class="font-bold text-cyan-800 mb-1">Horarios de Atención</h4>
+                            <p class="text-sm text-cyan-600">Lunes a Viernes: 8:00 AM — 6:00 PM</p>
+                            <p class="text-sm text-cyan-600">Sábados: 9:00 AM — 1:00 PM</p>
+                            <p class="text-xs text-cyan-400 mt-1">Hora de Guatemala (CST, UTC-6)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="bg-white rounded-3xl border-2 border-barbie-100 p-8 shadow-xl shadow-barbie-100/30">
+                    <h3 class="font-pacifico text-2xl text-barbie-700 mb-6">Formulario de Inscripción 💕</h3>
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-barbie-700 mb-2">Nombre completo *</label>
+                            <input type="text" required placeholder="Tu nombre fabuloso" class="w-full px-4 py-3 bg-barbie-50 border-2 border-barbie-100 rounded-2xl text-sm focus:outline-none focus:border-barbie-300 transition-colors placeholder:text-barbie-300">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-barbie-700 mb-2">Teléfono *</label>
+                                <input type="tel" required placeholder="+502 XXXX-XXXX" class="w-full px-4 py-3 bg-barbie-50 border-2 border-barbie-100 rounded-2xl text-sm focus:outline-none focus:border-barbie-300 transition-colors placeholder:text-barbie-300">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-barbie-700 mb-2">Correo *</label>
+                                <input type="email" required placeholder="tu@email.com" class="w-full px-4 py-3 bg-barbie-50 border-2 border-barbie-100 rounded-2xl text-sm focus:outline-none focus:border-barbie-300 transition-colors placeholder:text-barbie-300">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-barbie-700 mb-2">Plan de interés *</label>
+                            <select required class="w-full px-4 py-3 bg-barbie-50 border-2 border-barbie-100 rounded-2xl text-sm focus:outline-none focus:border-barbie-300 transition-colors text-barbie-600">
+                                <option value="">Selecciona un plan 💖</option>
+                                <option value="basico">🌸 Básico — Q150/mes</option>
+                                <option value="premium">👑 Premium — Q350/mes</option>
+                                <option value="vip">💎 VIP Dreamhouse — Q650/mes</option>
+                                <option value="tutoria">📝 Tutoría — Q75/hora</option>
+                                <option value="taller">👥 Taller Grupal — Q200/persona</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-barbie-700 mb-2">Departamento 🇬🇹</label>
+                            <select class="w-full px-4 py-3 bg-barbie-50 border-2 border-barbie-100 rounded-2xl text-sm focus:outline-none focus:border-barbie-300 transition-colors text-barbie-600">
+                                <option value="">Selecciona tu departamento</option>
+                                <option>Guatemala</option>
+                                <option>Alta Verapaz</option>
+                                <option>Baja Verapaz</option>
+                                <option>Chimaltenango</option>
+                                <option>Chiquimula</option>
+                                <option>El Progreso</option>
+                                <option>Escuintla</option>
+                                <option>Huehuetenango</option>
+                                <option>Izabal</option>
+                                <option>Jalapa</option>
+                                <option>Jutiapa</option>
+                                <option>Petén</option>
+                                <option>Quetzaltenango</option>
+                                <option>Quiché</option>
+                                <option>Retalhuleu</option>
+                                <option>Sacatepéquez</option>
+                                <option>San Marcos</option>
+                                <option>Santa Rosa</option>
+                                <option>Sololá</option>
+                                <option>Suchitepéquez</option>
+                                <option>Totonicapán</option>
+                                <option>Zacapa</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-barbie-700 mb-2">Mensaje</label>
+                            <textarea rows="3" placeholder="Cuéntanos qué necesitas... 💕" class="w-full px-4 py-3 bg-barbie-50 border-2 border-barbie-100 rounded-2xl text-sm focus:outline-none focus:border-barbie-300 transition-colors placeholder:text-barbie-300 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 rounded-2xl font-bold text-white barbie-gradient hover:opacity-90 transition-all shadow-xl shadow-barbie-300/40 text-base">
+                            Enviar Inscripción 💖
+                        </button>
+                        <p class="text-xs text-barbie-300 text-center">O llámanos al <a href="tel:+50241234567" class="text-barbie-500 font-semibold hover:underline">+502 4123-4567</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CHAPTERS (Compact) ==================== -->
+    <section id="historia" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="px-4 py-1.5 rounded-full bg-barbie-100 text-barbie-600 text-xs font-bold uppercase tracking-wider border border-barbie-200">📜 Habitación 01</span>
+                <span class="text-xs text-barbie-300">Incluido en todos los planes</span>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="lg:sticky lg:top-32">
+                    <h2 class="font-pacifico text-4xl md:text-5xl text-barbie-700 mb-6">Historia de la Computación</h2>
+                    <p class="text-barbie-800/60 text-lg leading-relaxed mb-8">¡Un viaje fabuloso a través del tiempo! 💕 Desde las primeras calculadoras hasta las supercomputadoras modernas. 🌟</p>
+                    <div class="rounded-2xl overflow-hidden shadow-xl shadow-barbie-200/30 border-2 border-barbie-100">
+                        <img src="https://picsum.photos/seed/vintage-computer-pink/700/450.jpg" alt="Historia" class="w-full h-72 object-cover">
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="accordion-item border-2 border-barbie-100 rounded-2xl overflow-hidden bg-white hover:border-barbie-300 transition-colors">
+                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-barbie-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl barbie-gradient flex items-center justify-center text-white text-sm font-bold">1</div>
+                                <span class="font-semibold text-barbie-800">🕰️ Primeros dispositivos de cálculo</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-barbie-400 accordion-arrow"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-5 pt-1 border-t border-barbie-100">
+                                <p class="text-barbie-700/70 text-sm leading-relaxed mb-3">El <strong class="text-barbie-600">ábaco</strong> (aprox. 3000 a.C.) fue uno de los primeros dispositivos — ¡como el primer accesorio de la colección! 💎 En 1642, <strong class="text-barbie-600">Blaise Pascal</strong> inventó la Pascalina.</p>
+                                <div class="bg-barbie-50 rounded-xl p-3 border border-barbie-100">
+                                    <p class="text-xs text-barbie-600 font-semibold">📅 Dato fabuloso: ¡El ábaco chino aún se usa! 🤯</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-2 border-barbie-100 rounded-2xl overflow-hidden bg-white hover:border-barbie-300 transition-colors">
+                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-barbie-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-white text-sm font-bold">2</div>
+                                <span class="font-semibold text-barbie-800">⚙️ Máquina Analítica de Babbage</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-barbie-400 accordion-arrow"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-5 pt-1 border-t border-barbie-100">
+                                <p class="text-barbie-700/70 text-sm leading-relaxed mb-3"><strong class="text-purple-600">Ada Lovelace</strong> escribió el primer algoritmo — ¡la primera programadora de la historia! 👑💕</p>
+                                <div class="bg-purple-50 rounded-xl p-3 border border-purple-100">
+                                    <p class="text-xs text-purple-600 font-semibold">👩‍💻 Ada Lovelace: ¡la Barbie tech original! 💜</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-2 border-barbie-100 rounded-2xl overflow-hidden bg-white hover:border-barbie-300 transition-colors">
+                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-barbie-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white text-sm font-bold">3</div>
+                                <span class="font-semibold text-barbie-800">💡 1ra Gen: Tubos de Vacío (1940-1956)</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-barbie-400 accordion-arrow"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-5 pt-1 border-t border-barbie-100">
+                                <p class="text-barbie-700/70 text-sm leading-relaxed">La <strong class="text-amber-600">ENIAC</strong> (1945) pesaba 30 toneladas y usaba 17,468 tubos de vacío. ¡Era ENORME! 😅</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-2 border-barbie-100 rounded-2xl overflow-hidden bg-white hover:border-barbie-300 transition-colors">
+                        <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-5 text-left hover:bg-barbie-50 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-white text-sm font-bold">4</div>
+                                <span class="font-semibold text-barbie-800">🎧 2da-4ta Generaciones</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-barbie-400 accordion-arrow"></i>
+                        </button>
+                        <div class="accordion-content px-5">
+                            <div class="pb-5 pt-1 border-t border-barbie-100">
+                                <ul class="text-sm text-barbie-700/70 space-y-2">
+                                    <li><strong class="text-rose-500">2da Gen (1956-63):</strong> Transistores — más pequeñas y estilizadas 💅</li>
+                                    <li><strong class="text-emerald-500">3ra Gen (1964-71):</strong> Circuitos integrados — IBM 360 🌟</li>
+                                    <li><strong class="text-barbie-500">4ta Gen (1971-ahora):</strong> Microprocesadores — ¡PCs e Internet! 🌐💖</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="arquitectura" class="py-24 px-6 bg-gradient-to-b from-barbie-50 to-purple-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="px-4 py-1.5 rounded-full bg-purple-100 text-purple-600 text-xs font-bold uppercase tracking-wider border border-purple-200">🏰 Habitación 02</span>
+                <span class="text-xs text-barbie-300">Q150/mes | Q350/mes | Q650/mes</span>
+            </div>
+            <h2 class="font-pacifico text-4xl md:text-5xl text-purple-700 mb-6">Arquitectura de Computadoras</h2>
+            <p class="text-purple-800/50 text-lg max-w-3xl leading-relaxed mb-12">¡Los planos de la Dreamhouse digital! 🏗️💕</p>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="card-barbie bg-white rounded-2xl border-2 border-purple-100 p-8">
+                    <div class="w-16 h-16 rounded-2xl barbie-gradient flex items-center justify-center mb-6 text-3xl pulse-glow">🧠</div>
+                    <h3 class="font-serif text-2xl mb-3 text-purple-800">CPU</h3>
+                    <p class="text-purple-700/60 text-sm leading-relaxed mb-4">El cerebro de la Dreamhouse. ¡Como Barbie, coordina todo! 👑</p>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-barbie-500"></div><span class="text-sm text-purple-600"><strong>ALU:</strong> Aritmético Lógico</span></div>
+                        <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-purple-500"></div><span class="text-sm text-purple-600"><strong>CU:</strong> Unidad de Control</span></div>
+                        <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-green-500"></div><span class="text-sm text-purple-600"><strong>Registros:</strong> Almacén rápido</span></div>
+                    </div>
+                </div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-purple-100 p-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center mb-6 text-3xl">💾</div>
+                    <h3 class="font-serif text-2xl mb-3 text-purple-800">Jerarquía de Memoria</h3>
+                    <p class="text-purple-700/60 text-sm leading-relaxed mb-4">Como los closets: ¡los más accesibles guardan lo que más usas! 👗</p>
+                    <div class="space-y-2">
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-purple-600 font-semibold">Registros ✨</span><span class="text-purple-400">~1 ns</span></div><div class="h-2 bg-purple-100 rounded-full overflow-hidden"><div class="h-full progress-bar-barbie rounded-full" style="width:10%"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-purple-600 font-semibold">Cache 💎</span><span class="text-purple-400">~1-10 ns</span></div><div class="h-2 bg-purple-100 rounded-full overflow-hidden"><div class="h-full progress-bar-barbie rounded-full" style="width:25%"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-purple-600 font-semibold">RAM 🎀</span><span class="text-purple-400">~100 ns</span></div><div class="h-2 bg-purple-100 rounded-full overflow-hidden"><div class="h-full progress-bar-barbie rounded-full" style="width:50%"></div></div></div>
+                        <div><div class="flex justify-between text-xs mb-1"><span class="text-purple-600 font-semibold">SSD/HDD 🏠</span><span class="text-purple-400">~μs/ms</span></div><div class="h-2 bg-purple-100 rounded-full overflow-hidden"><div class="h-full progress-bar-barbie rounded-full" style="width:90%"></div></div></div>
+                    </div>
+                </div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-purple-100 p-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-400 to-red-400 flex items-center justify-center mb-6 text-3xl">🔌</div>
+                    <h3 class="font-serif text-2xl mb-3 text-purple-800">Sistema de Buses</h3>
+                    <p class="text-purple-700/60 text-sm leading-relaxed mb-4">¡Los pasillos de la Dreamhouse! 🚪</p>
+                    <div class="space-y-3">
+                        <div class="bg-barbie-50 rounded-xl p-3 border border-barbie-100"><div class="text-sm font-semibold text-barbie-600">Bus de Datos 📊</div></div>
+                        <div class="bg-purple-50 rounded-xl p-3 border border-purple-100"><div class="text-sm font-semibold text-purple-600">Bus de Direcciones 📍</div></div>
+                        <div class="bg-amber-50 rounded-xl p-3 border border-amber-100"><div class="text-sm font-semibold text-amber-600">Bus de Control 🎛️</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="basedatos" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="px-4 py-1.5 rounded-full bg-green-50 text-green-600 text-xs font-bold uppercase tracking-wider border border-green-200">💾 Habitación 03</span>
+            </div>
+            <h2 class="font-pacifico text-4xl md:text-5xl text-barbie-700 mb-6">Base de Datos</h2>
+            <p class="text-barbie-800/50 text-lg max-w-3xl leading-relaxed mb-12">¡El closet organizado de la Dreamhouse! 🗂️💖</p>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="space-y-4">
+                    <div class="flex gap-4 p-5 rounded-2xl border-2 border-barbie-100 hover:border-barbie-300 hover:bg-barbie-50/30 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-green-50 flex-shrink-0 flex items-center justify-center text-2xl">📊</div>
+                        <div><h4 class="font-semibold text-sm text-barbie-700">Modelo Relacional</h4><p class="text-xs text-barbie-600/60">Datos en tablas con SQL. MySQL, PostgreSQL, Oracle. 💎</p></div>
+                    </div>
+                    <div class="flex gap-4 p-5 rounded-2xl border-2 border-purple-100 hover:border-purple-300 hover:bg-purple-50/30 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 flex-shrink-0 flex items-center justify-center text-2xl">🌸</div>
+                        <div><h4 class="font-semibold text-sm text-barbie-700">Modelo NoSQL</h4><p class="text-xs text-barbie-600/60">Datos no estructurados. MongoDB, Redis. 💜</p></div>
+                    </div>
+                    <div class="bg-barbie-900 rounded-2xl p-6 border-2 border-barbie-700">
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-3 h-3 rounded-full bg-barbie-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                            <span class="text-barbie-300 text-xs ml-2">SQL pero make it pink 💕</span>
+                        </div>
+                        <pre class="text-barbie-300 font-mono text-xs leading-relaxed overflow-x-auto"><code>CREATE TABLE outfits (
+  id INT PRIMARY KEY,
+  nombre VARCHAR(100),
+  ocasion VARCHAR(50),
+  fabulosidad DECIMAL(3,2)
+);
+
+INSERT INTO outfits 
+VALUES (1, 'Vestido Rosa', 'Fiesta', 10.0);
+
+SELECT * FROM outfits
+WHERE fabulosidad > 9.0;</code></pre>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-serif text-2xl mb-4 text-barbie-800">Propiedades ACID ✨</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-green-50 rounded-2xl p-5 text-center border-2 border-green-100"><div class="text-3xl font-pacifico text-green-600 mb-1">A</div><div class="text-sm font-bold text-green-700">Atomicidad</div><div class="text-xs text-green-600/70 mt-1">Todo o nada 💯</div></div>
+                        <div class="bg-barbie-50 rounded-2xl p-5 text-center border-2 border-barbie-100"><div class="text-3xl font-pacifico text-barbie-600 mb-1">C</div><div class="text-sm font-bold text-barbie-700">Consistencia</div><div class="text-xs text-barbie-500 mt-1">Estado válido ✅</div></div>
+                        <div class="bg-purple-50 rounded-2xl p-5 text-center border-2 border-purple-100"><div class="text-3xl font-pacifico text-purple-600 mb-1">I</div><div class="text-sm font-bold text-purple-700">Aislamiento</div><div class="text-xs text-purple-500 mt-1">Sin dramas 🙅‍♀️</div></div>
+                        <div class="bg-amber-50 rounded-2xl p-5 text-center border-2 border-amber-100"><div class="text-3xl font-pacifico text-amber-600 mb-1">D</div><div class="text-sm font-bold text-amber-700">Durabilidad</div><div class="text-xs text-amber-500 mt-1">Para siempre 💕</div></div>
+                    </div>
+                    <div class="mt-6 bg-white rounded-2xl border-2 border-barbie-100 p-6">
+                        <h4 class="font-pacifico text-lg mb-4 text-center text-barbie-600">Modelo E-R 💕</h4>
+                        <div class="flex items-center justify-center gap-3 flex-wrap">
+                            <div class="bg-barbie-50 border-2 border-barbie-200 rounded-xl px-4 py-3 text-center"><div class="text-xs font-bold text-barbie-600">BARBIE 💁‍♀️</div><div class="text-[10px] text-barbie-400">id, nombre</div></div>
+                            <div class="text-[10px] text-barbie-400">lleva →</div>
+                            <div class="bg-purple-50 border-2 border-purple-200 rounded-xl px-4 py-3 text-center"><div class="text-xs font-bold text-purple-600">OUTFIT 👗</div><div class="text-[10px] text-purple-400">id, tipo</div></div>
+                            <div class="text-[10px] text-purple-400">para →</div>
+                            <div class="bg-green-50 border-2 border-green-200 rounded-xl px-4 py-3 text-center"><div class="text-xs font-bold text-green-600">EVENTO 🎉</div><div class="text-[10px] text-green-400">id, lugar</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="redes" class="py-24 px-6 bg-gradient-to-b from-barbie-50 to-orange-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-4"><span class="px-4 py-1.5 rounded-full bg-orange-50 text-orange-500 text-xs font-bold uppercase tracking-wider border border-orange-200">🌐 Habitación 04</span></div>
+            <h2 class="font-pacifico text-4xl md:text-5xl text-barbie-700 mb-6">Redes de Computadoras</h2>
+            <p class="text-barbie-800/50 text-lg max-w-3xl leading-relaxed mb-12">¡Las amigas conectadas! 🤝💕</p>
+            <div class="bg-white rounded-2xl border-2 border-orange-100 p-8 mb-12 shadow-lg shadow-orange-50">
+                <h3 class="font-pacifico text-2xl mb-6 text-center text-orange-600">Modelo OSI — 7 Pisos de la Dreamhouse 🏠</h3>
+                <div class="max-w-lg mx-auto space-y-2">
+                    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-red-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">7</span><div class="flex-1 bg-red-50 rounded-xl px-4 py-3 border border-red-100"><span class="text-sm font-semibold text-red-600">Aplicación 📱</span><span class="text-xs text-red-400 ml-2">HTTP, FTP, SMTP</span></div></div>
+                    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-orange-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">6</span><div class="flex-1 bg-orange-50 rounded-xl px-4 py-3 border border-orange-100"><span class="text-sm font-semibold text-orange-600">Presentación 🎨</span><span class="text-xs text-orange-400 ml-2">SSL, JPEG</span></div></div>
+                    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-yellow-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">5</span><div class="flex-1 bg-yellow-50 rounded-xl px-4 py-3 border border-yellow-100"><span class="text-sm font-semibold text-yellow-600">Sesión 🗣️</span><span class="text-xs text-yellow-500 ml-2">NetBIOS</span></div></div>
+                    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-green-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">4</span><div class="flex-1 bg-green-50 rounded-xl px-4 py-3 border border-green-100"><span class="text-sm font-semibold text-green-600">Transporte 🚚</span><span class="text-xs text-green-500 ml-2">TCP, UDP</span></div></div>
+                    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-cyan-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">3</span><div class="flex-1 bg-cyan-50 rounded-xl px-4 py-3 border border-cyan-100"><span class="text-sm font-semibold text-cyan-600">Red 🗺️</span><span class="text-xs text-cyan-500 ml-2">IP, Router</span></div></div>
+                    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-blue-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">2</span><div class="flex-1 bg-blue-50 rounded-xl px-4 py-3 border border-blue-100"><span class="text-sm font-semibold text-blue-600">Enlace 🔗</span><span class="text-xs text-blue-500 ml-2">Ethernet</span></div></div>
+                    <div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-purple-400 text-white text-xs font-bold flex items-center justify-center flex-shrink-0">1</span><div class="flex-1 bg-purple-50 rounded-xl px-4 py-3 border border-purple-100"><span class="text-sm font-semibold text-purple-600">Física 🔌</span><span class="text-xs text-purple-500 ml-2">Cables</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Remaining chapters compact -->
+    <section id="sistemasop" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-4"><span class="px-4 py-1.5 rounded-full bg-red-50 text-red-500 text-xs font-bold uppercase tracking-wider border border-red-200">🖥️ Habitación 05</span></div>
+            <h2 class="font-pacifico text-4xl md:text-5xl text-barbie-700 mb-6">Sistemas Operativos</h2>
+            <p class="text-barbie-800/50 text-lg max-w-3xl leading-relaxed mb-12">La jefa de la Dreamhouse que organiza todo. 📋💕</p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-barbie bg-white rounded-2xl border-2 border-blue-100 p-6"><div class="text-4xl mb-3">🪟</div><h4 class="font-bold text-blue-700 mb-2">Windows</h4><p class="text-xs text-blue-600/60">El más popular (~73% cuota). Amigable y conocido. 💁‍♀️</p><span class="text-[10px] text-blue-400 mt-2 block">Microsoft • Desde 1985</span></div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-orange-100 p-6"><div class="text-4xl mb-3">🐧</div><h4 class="font-bold text-orange-700 mb-2">Linux</h4><p class="text-xs text-orange-600/60">Código abierto y libre. ¡La rebelde del grupo! 🏴‍☠️</p><span class="text-[10px] text-orange-400 mt-2 block">Open Source • Desde 1991</span></div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-slate-100 p-6"><div class="text-4xl mb-3">🍎</div><h4 class="font-bold text-slate-700 mb-2">macOS</h4><p class="text-xs text-slate-600/60">Elegante y sofisticado. Siempre impecable. ✨</p><span class="text-[10px] text-slate-400 mt-2 block">Apple • Desde 2001</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programacion" class="py-24 px-6 bg-gradient-to-b from-barbie-50 to-cyan-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-4"><span class="px-4 py-1.5 rounded-full bg-cyan-50 text-cyan-600 text-xs font-bold uppercase tracking-wider border border-cyan-200">💻 Habitación 06</span></div>
+            <h2 class="font-pacifico text-4xl md:text-5xl text-barbie-700 mb-6">Programación</h2>
+            <p class="text-barbie-800/50 text-lg max-w-3xl leading-relaxed mb-12">¡Crear magia con código! ✨💖</p>
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="card-barbie bg-white rounded-2xl border-2 border-cyan-100 p-8"><span class="text-4xl">📝</span><h3 class="font-serif text-xl mt-4 mb-2 text-cyan-800">Imperativo</h3><p class="text-sm text-cyan-700/60">Paso a paso, como una receta. 🧁</p><div class="flex flex-wrap gap-2 mt-4"><span class="px-3 py-1 bg-cyan-50 text-cyan-600 text-xs rounded-full font-semibold border border-cyan-100">C</span><span class="px-3 py-1 bg-cyan-50 text-cyan-600 text-xs rounded-full font-semibold border border-cyan-100">Python</span></div></div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-8"><span class="text-4xl">📦</span><h3 class="font-serif text-xl mt-4 mb-2 text-barbie-800">OOP</h3><p class="text-sm text-barbie-700/60">Objetos con datos y métodos. 💎</p><div class="flex flex-wrap gap-2 mt-4"><span class="px-3 py-1 bg-barbie-50 text-barbie-600 text-xs rounded-full font-semibold border border-barbie-100">Java</span><span class="px-3 py-1 bg-barbie-50 text-barbie-600 text-xs rounded-full font-semibold border border-barbie-100">C++</span></div></div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-purple-100 p-8"><span class="text-4xl">λ</span><h3 class="font-serif text-xl mt-4 mb-2 text-purple-800">Funcional</h3><p class="text-sm text-purple-700/60">Funciones puras. ¡Minimalista y chic! 🌸</p><div class="flex flex-wrap gap-2 mt-4"><span class="px-3 py-1 bg-purple-50 text-purple-600 text-xs rounded-full font-semibold border border-purple-100">Haskell</span><span class="px-3 py-1 bg-purple-50 text-purple-600 text-xs rounded-full font-semibold border border-purple-100">Lisp</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="inteligencia" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-4"><span class="px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-bold uppercase tracking-wider border border-indigo-200">🧠 Habitación 07</span></div>
+            <h2 class="font-pacifico text-4xl md:text-5xl text-barbie-700 mb-6">Inteligencia Artificial</h2>
+            <p class="text-barbie-800/50 text-lg max-w-3xl leading-relaxed mb-12">¡La mente más brillante! 🌟💖</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-barbie bg-white rounded-2xl border-2 border-indigo-100 p-6 text-center"><span class="text-4xl">🤖</span><h4 class="font-semibold mt-3 mb-1 text-indigo-700">Machine Learning</h4><p class="text-xs text-indigo-500">Aprende de datos. 👗</p></div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-purple-100 p-6 text-center"><span class="text-4xl">🧬</span><h4 class="font-semibold mt-3 mb-1 text-purple-700">Redes Neuronales</h4><p class="text-xs text-purple-500">Inspiradas en el cerebro. 💜</p></div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-6 text-center"><span class="text-4xl">💬</span><h4 class="font-semibold mt-3 mb-1 text-barbie-700">NLP</h4><p class="text-xs text-barbie-500">Entiende tu lenguaje. 🗣️</p></div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-green-100 p-6 text-center"><span class="text-4xl">👁️</span><h4 class="font-semibold mt-3 mb-1 text-green-700">Visión Artificial</h4><p class="text-xs text-green-500">Ve y entiende imágenes. 👀</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="seguridad" class="py-24 px-6 bg-gradient-to-b from-barbie-50 to-amber-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-4"><span class="px-4 py-1.5 rounded-full bg-amber-50 text-amber-600 text-xs font-bold uppercase tracking-wider border border-amber-200">🔐 Habitación 08</span></div>
+            <h2 class="font-pacifico text-4xl md:text-5xl text-barbie-700 mb-6">Seguridad Informática</h2>
+            <p class="text-barbie-800/50 text-lg max-w-3xl leading-relaxed mb-12">¡Las cerraduras fabulosas de tu mundo digital! 🛡️💕</p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-barbie bg-white rounded-2xl border-2 border-red-100 p-8"><span class="text-4xl">⚠️</span><h3 class="font-serif text-xl mt-4 mb-3 text-red-700">Amenazas</h3><ul class="space-y-2 text-sm text-red-600/70"><li>🦠 Malware y ransomware</li><li>🎣 Phishing</li><li>🔓 Fuerza bruta</li><li>💥 DDoS</li></ul></div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-green-100 p-8"><span class="text-4xl">🛡️</span><h3 class="font-serif text-xl mt-4 mb-3 text-green-700">Protección</h3><ul class="space-y-2 text-sm text-green-600/70"><li>🔥 Firewalls</li><li>🔐 Cifrado</li><li>📱 MFA</li><li>📑 Backups</li></ul></div>
+                <div class="card-barbie bg-white rounded-2xl border-2 border-barbie-100 p-8"><span class="text-4xl">✨</span><h3 class="font-serif text-xl mt-4 mb-3 text-barbie-700">Tríada CIA</h3><div class="space-y-3 mt-2"><div class="bg-barbie-50 rounded-xl p-3 border border-barbie-100"><div class="text-sm font-bold text-barbie-600">C — Confidencialidad 🤐</div></div><div class="bg-green-50 rounded-xl p-3 border border-green-100"><div class="text-sm font-bold text-green-600">I — Integridad ✅</div></div><div class="bg-purple-50 rounded-xl p-3 border border-purple-100"><div class="text-sm font-bold text-purple-600">A — Disponibilidad 🟢</div></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="dreamhouse-gradient rounded-3xl p-12 md:p-16 text-center text-white relative overflow-hidden shadow-2xl shadow-barbie-300/30">
+                <div class="absolute inset-0 bg-black/10"></div>
+                <div class="absolute top-6 left-8 text-5xl float-animation opacity-50">🎀</div>
+                <div class="absolute top-10 right-12 text-4xl float-animation-delayed opacity-50">🇬🇹</div>
+                <div class="absolute bottom-8 left-1/4 text-4xl float-animation opacity-40">💖</div>
+                <div class="relative z-10">
+                    <h2 class="font-pacifico text-4xl md:text-5xl mb-4">¡Inscríbete hoy! 💕🇬🇹</h2>
+                    <p class="text-lg text-white/80 max-w-2xl mx-auto mb-4">Desde <strong class="text-yellow-300 text-2xl">Q150/mes</strong> accede a todo el contenido de la Dreamhouse.</p>
+                    <p class="text-white/60 mb-8">📞 Llama al <a href="tel:+50241234567" class="text-yellow-300 font-bold hover:underline">+502 4123-4567</a> o envía WhatsApp</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="scrollToSection('precios')" class="px-8 py-3.5 text-base font-semibold text-barbie-700 bg-white hover:bg-barbie-50 rounded-2xl transition-all shadow-xl hover:scale-105">
+                            💰 Ver Precios
+                        </button>
+                        <a href="https://wa.me/50241234567?text=Hola!%20Me%20interesa%20el%20plan%20de%20Dreamhouse%20Computación%20💖" target="_blank" class="px-8 py-3.5 text-base font-semibold text-white border-2 border-white/40 hover:border-white/80 rounded-2xl transition-all hover:scale-105 inline-flex items-center gap-2">
+                            💬 WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-barbie-900 text-white py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4"><span class="text-2xl">💖</span><span class="font-pacifico text-xl">Dreamhouse GT</span></div>
+                    <p class="text-sm text-barbie-300 leading-relaxed mb-4">Portal educativo fabuloso sobre computación desde Guatemala. 💕🇬🇹</p>
+                    <div class="space-y-2">
+                        <a href="tel:+50241234567" class="text-sm text-barbie-400 hover:text-white transition-colors flex items-center gap-2">📞 +502 4123-4567</a>
+                        <a href="https://wa.me/50241234567" target="_blank" class="text-sm text-barbie-400 hover:text-white transition-colors flex items-center gap-2">💬 WhatsApp</a>
+                        <a href="mailto:info@dreamhousegt.com" class="text-sm text-barbie-400 hover:text-white transition-colors flex items-center gap-2">📧 info@dreamhousegt.com</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-barbie-300 mb-4">Habitaciones</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#historia" class="text-sm text-barbie-400 hover:text-white transition-colors">📜 Historia</a></li>
+                        <li><a href="#arquitectura" class="text-sm text-barbie-400 hover:text-white transition-colors">🏰 Arquitectura</a></li>
+                        <li><a href="#basedatos" class="text-sm text-barbie-400 hover:text-white transition-colors">💾 Base de Datos</a></li>
+                        <li><a href="#redes" class="text-sm text-barbie-400 hover:text-white transition-colors">🌐 Redes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-barbie-300 mb-4">Más</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#sistemasop" class="text-sm text-barbie-400 hover:text-white transition-colors">🖥️ Sistemas Op.</a></li>
+                        <li><a href="#programacion" class="text-sm text-barbie-400 hover:text-white transition-colors">💻 Programación</a></li>
+                        <li><a href="#inteligencia" class="text-sm text-barbie-400 hover:text-white transition-colors">🧠 IA</a></li>
+                        <li><a href="#seguridad" class="text-sm text-barbie-400 hover:text-white transition-colors">🔐 Seguridad</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-barbie-300 mb-4">Precios 🇬🇹</h4>
+                    <ul class="space-y-2">
+                        <li class="text-sm text-barbie-400">🌸 Básico: <strong class="text-barbie-300">Q150/mes</strong></li>
+                        <li class="text-sm text-barbie-400">👑 Premium: <strong class="text-barbie-300">Q350/mes</strong></li>
+                        <li class="text-sm text-barbie-400">💎 VIP: <strong class="text-barbie-300">Q650/mes</strong></li>
+                        <li class="text-sm text-barbie-400">📝 Tutoría: <strong class="text-barbie-300">Q75/hr</strong></li>
+                        <li class="text-sm text-barbie-400">👥 Taller: <strong class="text-barbie-300">Q200/persona</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-barbie-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-barbie-500">© 2026 Barbie Dreamhouse Guatemala — Todos los precios en Quetzales (Q) 🇬🇹</p>
+                <p class="text-xs text-barbie-700">Hecho con 💕 en Guatemala</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== CHATBOT ==================== -->
+    <button id="chatToggle" onclick="toggleChatbot()" class="chatbot-toggle fixed bottom-6 right-6 w-16 h-16 barbie-gradient text-white rounded-full shadow-2xl shadow-barbie-400/50 hover:scale-110 transition-all duration-300 flex items-center justify-center z-50">
+        <span id="chatToggleIcon" class="text-2xl">💬</span>
+    </button>
+
+    <div id="chatWindow" class="chatbot-window fixed bottom-24 right-6 w-[380px] max-w-[calc(100vw-3rem)] h-[520px] bg-white rounded-3xl shadow-2xl shadow-barbie-300/30 z-50 flex flex-col overflow-hidden border-2 border-barbie-200">
+        <div class="dreamhouse-gradient p-4 flex items-center justify-between flex-shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl backdrop-blur-sm">👑</div>
+                <div><div class="text-white font-bold text-sm">Barbie GT 💖</div><div class="text-white/70 text-[10px]">Tu guía tech en Guatemala 🇬🇹</div></div>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-green-300"></div>
+                <span class="text-white/70 text-[10px]">En línea</span>
+                <button onclick="toggleChatbot()" class="ml-2 w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors"><i data-lucide="x" class="w-4 h-4 text-white"></i></button>
+            </div>
+        </div>
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-barbie-50/30">
+            <div class="chat-message flex gap-3 items-start">
+                <div class="w-8 h-8 rounded-full barbie-gradient flex items-center justify-center text-sm flex-shrink-0">👑</div>
+                <div class="bg-white rounded-2xl rounded-tl-md px-4 py-3 max-w-[80%] shadow-sm border border-barbie-100">
+                    <p class="text-sm text-barbie-800">¡Hola! 💕 Soy Barbie y te doy la bienvenida a la Dreamhouse GT 🇬🇹 ¿En qué puedo ayudarte?</p>
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <button onclick="sendQuickMessage('¿Cuáles son los precios?')" class="px-3 py-1.5 bg-barbie-50 text-barbie-600 text-xs rounded-full hover:bg-barbie-100 transition-colors border border-barbie-200 font-medium">💰 Precios</button>
+                        <button onclick="sendQuickMessage('¿Cómo me inscribo?')" class="px-3 py-1.5 bg-barbie-50 text-barbie-600 text-xs rounded-full hover:bg-barbie-100 transition-colors border border-barbie-200 font-medium">📝 Inscripción</button>
+                        <button onclick="sendQuickMessage('¿Qué capítulos hay?')" class="px-3 py-1.5 bg-barbie-50 text-barbie-600 text-xs rounded-full hover:bg-barbie-100 transition-colors border border-barbie-200 font-medium">🏠 Capítulos</button>
+                        <button onclick="sendQuickMessage('Número de teléfono')" class="px-3 py-1.5 bg-barbie-50 text-barbie-600 text-xs rounded-full hover:bg-barbie-100 transition-colors border border-barbie-200 font-medium">📞 Teléfono</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-4 bg-white border-t border-barbie-100 flex-shrink-0">
+            <div class="flex items-center gap-2">
+                <input id="chatInput" type="text" placeholder="Escribe tu pregunta... 💕" class="flex-1 px-4 py-3 bg-barbie-50 border-2 border-barbie-100 rounded-2xl text-sm focus:outline-none focus:border-barbie-300 transition-colors placeholder:text-barbie-300" onkeypress="if(event.key==='Enter')sendMessage()">
+                <button onclick="sendMessage()" class="w-11 h-11 barbie-gradient rounded-2xl flex items-center justify-center hover:opacity-90 transition-opacity shadow-lg shadow-barbie-300/30 flex-shrink-0"><i data-lucide="send" class="w-4 h-4 text-white"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inscripción Modal -->
+    <div id="inscripcionModal" class="fixed inset-0 z-[60] flex items-center justify-center p-4" style="display:none;">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeInscripcion()"></div>
+        <div class="relative bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl border-2 border-barbie-200">
+            <button onclick="closeInscripcion()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-barbie-50 hover:bg-barbie-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4 text-barbie-500"></i></button>
+            <div class="text-center mb-6">
+                <span class="text-4xl">💖</span>
+                <h3 class="font-pacifico text-2xl text-barbie-700 mt-2">¡Inscríbete!</h3>
+                <p id="modalPlanName" class="text-sm text-barbie-400 mt-1"></p>
+            </div>
+            <div class="space-y-4">
+                <a href="https://wa.me/50241234567?text=Hola!%20Me%20interesa%20inscribirme%20al%20plan%20de%20Dreamhouse%20Computación%20💖" target="_blank" class="w-full py-3.5 rounded-2xl font-semibold text-white bg-green-500 hover:bg-green-600 transition-colors flex items-center justify-center gap-2 shadow-lg">
+                    💬 WhatsApp: +502 4123-4567
+                </a>
+                <a href="tel:+50241234567" class="w-full py-3.5 rounded-2xl font-semibold text-barbie-600 border-2 border-barbie-200 hover:bg-barbie-50 transition-colors flex items-center justify-center gap-2">
+                    📞 Llamar: 4123-4567
+                </a>
+                <a href="mailto:inscripciones@dreamhousegt.com" class="w-full py-3.5 rounded-2xl font-semibold text-purple-600 border-2 border-purple-200 hover:bg-purple-50 transition-colors flex items-center justify-center gap-2">
+                    📧 inscripciones@dreamhousegt.com
+                </a>
+            </div>
+            <p class="text-xs text-barbie-300 text-center mt-4">🇬🇹 Todos los precios en Quetzales (Q)</p>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="backToTop" onclick="scrollToSection('hero')" class="fixed bottom-6 left-6 w-12 h-12 bg-white text-barbie-500 rounded-full shadow-xl border-2 border-barbie-200 transition-all duration-300 flex items-center justify-center opacity-0 pointer-events-none z-40 hover:scale-110">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <script>
+        lucide.createIcons();
+
+        // ===== ACCORDION =====
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const arrow = button.querySelector('.accordion-arrow');
+            const isOpen = content.classList.contains('open');
+            const parent = button.closest('.space-y-4');
+            if (parent) {
+                parent.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+                parent.querySelectorAll('.accordion-arrow').forEach(a => a.classList.remove('rotated'));
+            }
+            if (!isOpen) { content.classList.add('open'); arrow.classList.add('rotated'); }
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ===== MOBILE MENU =====
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        function closeMobileMenuFn() { mobileMenu.classList.remove('open'); mobileOverlay.classList.remove('open'); document.body.style.overflow = ''; }
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => { mobileMenu.classList.add('open'); mobileOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; });
+        document.getElementById('closeMobileMenu').addEventListener('click', closeMobileMenuFn);
+        mobileOverlay.addEventListener('click', closeMobileMenuFn);
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMobileMenuFn));
+
+        // ===== BACK TO TOP =====
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTop');
+            if (window.scrollY > 500) { btn.style.opacity = '1'; btn.style.pointerEvents = 'auto'; }
+            else { btn.style.opacity = '0'; btn.style.pointerEvents = 'none'; }
+        });
+
+        // ===== INSCRIPCIÓN MODAL =====
+        function showInscripcion(planName) {
+            document.getElementById('modalPlanName').textContent = planName;
+            document.getElementById('inscripcionModal').style.display = 'flex';
+        }
+        function closeInscripcion() { document.getElementById('inscripcionModal').style.display = 'none'; }
+
+        // ===== FORM =====
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            showInscripcion('Formulario enviado — Nos pondremos en contacto');
+            e.target.reset();
+        }
+
+        // ===== CHATBOT =====
+        let chatOpen = false;
+        function toggleChatbot() {
+            chatOpen = !chatOpen;
+            document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+            document.getElementById('chatToggleIcon').textContent = chatOpen ? '✕' : '💬';
+        }
+
+        function addMessage(text, isUser = false) {
+            const chatMessages = document.getElementById('chatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'chat-message flex gap-3 items-start ' + (isUser ? 'flex-row-reverse' : '');
+            msgDiv.innerHTML = isUser
+                ? `<div class="w-8 h-8 rounded-full bg-barbie-200 flex items-center justify-center text-sm flex-shrink-0">🧑‍💻</div><div class="bg-barbie-500 text-white rounded-2xl rounded-tr-md px-4 py-3 max-w-[80%] shadow-sm"><p class="text-sm">${text}</p></div>`
+                : `<div class="w-8 h-8 rounded-full barbie-gradient flex items-center justify-center text-sm flex-shrink-0">👑</div><div class="bg-white rounded-2xl rounded-tl-md px-4 py-3 max-w-[80%] shadow-sm border border-barbie-100"><p class="text-sm text-barbie-800">${text}</p></div>`;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const d = document.createElement('div'); d.id = 'typingIndicator';
+            d.className = 'chat-message flex gap-3 items-start';
+            d.innerHTML = `<div class="w-8 h-8 rounded-full barbie-gradient flex items-center justify-center text-sm flex-shrink-0">👑</div><div class="bg-white rounded-2xl rounded-tl-md px-4 py-3 shadow-sm border border-barbie-100"><div class="typing-indicator flex gap-1"><span></span><span></span><span></span></div></div>`;
+            chatMessages.appendChild(d); chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        function removeTypingIndicator() { const t = document.getElementById('typingIndicator'); if (t) t.remove(); }
+
+        const barbieResponses = {
+            'precio': '¡Nuestros precios en Quetzales! 💰🇬🇹\n\n🌸 Básico: Q150/mes\n👑 Premium: Q350/mes (¡El más popular!)\n💎 VIP Dreamhouse: Q650/mes\n📝 Tutoría: Q75/hora\n👥 Taller Grupal: Q200/persona\n📚 Kit Impreso: Q120\n🎓 Certificado: Q50/capítulo\n\n¡Llámanos al +502 4123-4567 para inscribirte! 💖',
+            'tarifa': '¡Nuestros precios en Quetzales! 💰🇬🇹\n\n🌸 Básico: Q150/mes\n👑 Premium: Q350/mes (¡El más popular!)\n💎 VIP Dreamhouse: Q650/mes\n📝 Tutoría: Q75/hora\n👥 Taller Grupal: Q200/persona\n📚 Kit Impreso: Q120\n🎓 Certificado: Q50/capítulo\n\n¡Llámanos al +502 4123-4567 para inscribirte! 💖',
+            'inscrib': '¡Inscribirte es súper fácil! 💕🇬🇹\n\n📞 Llama al +502 4123-4567\n💬 WhatsApp: +502 4123-4567\n📧 inscripciones@dreamhousegt.com\n📍 6a. Ave 12-50, Zona 10, Guatemala\n\n¡O llena el formulario de inscripción en la página! 📝💖',
+            'telefono': '¡Nuestros números! 📞🇬🇹\n\n📞 Ventas: +502 4123-4567\n📞 Soporte: +502 4567-8901\n💬 WhatsApp: +502 4123-4567\n\nHorario: Lun-Vie 8AM-6PM, Sáb 9AM-1PM ⏰',
+            'whatsapp': '¡Escríbenos por WhatsApp! 💬🇬🇹\n\nNúmero: +502 4123-4567\n\nTe respondemos de Lun a Vie de 8AM a 6PM y Sáb de 9AM a 1PM. ¡Te esperamos! 💖',
+            'ubicacion': '¡Estamos en Guatemala City! 📍🇬🇹\n\n6a. Avenida 12-50, Zona 10\nGuatemala City, 01010\nEdificio Dreamhouse, Nivel 3\n\n¡Visítanos! 💖',
+            'pago': 'Aceptamos varios métodos de pago en Guatemala 💳🇬🇹\n\n💳 Tarjeta de crédito/débito\n🏦 Banrural\n🏦 BAC Credomatic\n📱 PayPal\n💵 Efectivo (en oficina)\n\nTodos los precios en Quetzales (Q) 💕',
+            'capitulo': '¡La Dreamhouse tiene 8 habitaciones! 🏠💕\n\n📜 01: Historia de la Computación\n🏰 02: Arquitectura\n💾 03: Base de Datos\n🌐 04: Redes\n🖥️ 05: Sistemas Operativos\n💻 06: Programación\n🧠 07: Inteligencia Artificial\n🔐 08: Seguridad\n\n¡Desde Q150/mes! ✨',
+            'historia': '¡La historia de la computación es fascinante! 📜💕 Desde el ábaco hasta los microprocesadores. ¡Visita la Habitación 01! Desliza hacia arriba en la página.',
+            'base de datos': '¡Las BD son como el closet organizado! 💾🗂️ Relacionales (SQL) y NoSQL. ¡Habitación 03! 💖',
+            'arquitec': '¡Los planos de la Dreamhouse digital! 🏰 CPU, memoria y buses. Habitación 02. 💜',
+            'red': '¡Las amigas conectadas! 🌐 Modelo OSI con 7 pisos. Habitación 04. 💕',
+            'program': '¡Crear magia con código! 💻✨ Imperativo, OOP y Funcional. Habitación 06. 💖',
+            'intelig': '¡La mente más brillante! 🧠 ML, redes neuronales, NLP. Habitación 07. 🌟',
+            'segur': '¡Protege tu Dreamhouse! 🔐 CIA, firewalls, cifrado. Habitación 08. 🛡️',
+            'sistema': '¡La jefa que organiza todo! 🖥️ Windows, Linux, macOS. Habitación 05. 👑',
+            'hola': '¡Hola amiga! 💕👑 ¡Soy Barbie GT! ¿En qué te ayudo? Pregúntame sobre precios, capítulos o inscripción. 🇬🇹✨',
+            'gracias': '¡De nada, chica! 💖✨ Nos vemos en la Dreamhouse. ¡Llámanos al 4123-4567! 📞🇬🇹',
+            'quetzal': '¡Todos nuestros precios están en Quetzales guatemaltecos! 💰🇬🇹\n\n🌸 Básico: Q150/mes\n👑 Premium: Q350/mes\n💎 VIP: Q650/mes\n\nTipo de cambio aprox: Q1 = US$0.13 💕',
+        };
+
+        function getBarbieResponse(msg) {
+            const m = msg.toLowerCase().replace(/[áà]/g,'a').replace(/[éè]/g,'e').replace(/[íì]/g,'i').replace(/[óò]/g,'o').replace(/[úù]/g,'u').replace(/[¿?!.,]/g,'');
+            for (const [key, resp] of Object.entries(barbieResponses)) { if (m.includes(key)) return resp; }
+            if (m.includes('base') && m.includes('dato')) return barbieResponses['base de datos'];
+            if (m.includes('sistema') && m.includes('operat')) return barbieResponses['sistema'];
+            if (m.includes('intelig') && m.includes('artif')) return barbieResponses['intelig'];
+            if (m.includes('numero') || m.includes('tel') || m.includes('llam')) return barbieResponses['telefono'];
+            if (m.includes('costo') || m.includes('cuanto') || m.includes('vale')) return barbieResponses['precio'];
+            if (m.includes('donde') || m.includes('direc') || m.includes('oficina')) return barbieResponses['ubicacion'];
+            if (m.includes('pagar') || m.includes('tarjeta') || m.includes('banco')) return barbieResponses['pago'];
+            return '¡Buena pregunta! 🤔💕 Puedo ayudarte con precios 💰, capítulos 📚, inscripción 📝, teléfono 📞 o ubicación 📍. ¡Pregúntame! ✨🇬🇹';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim(); if (!text) return;
+            addMessage(text, true); input.value = '';
+            addTypingIndicator();
+            setTimeout(() => { removeTypingIndicator(); addMessage(getBarbieResponse(text)); }, 800 + Math.random() * 1000);
+        }
+        function sendQuickMessage(text) { document.getElementById('chatInput').value = text; sendMessage(); }
+
+        setTimeout(() => lucide.createIcons(), 200);
+    </script>
+</body>
+</html>
